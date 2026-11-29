@@ -50,39 +50,76 @@ How it is used, how avatars and roles stay the same for everybody, and how to ch
 
 ## Quick start
 
-### On a desktop, without a headset
+Social Leading VR is made for headsets: each person wears a Meta Quest, and the movement link is felt from inside the avatar. Play it from the Unity Editor over Link, or build the All-in-One app onto the headsets. A desktop mode without a headset is optional, for a first look and for development.
 
-Playing alone needs no Normcore account, app key, or network.
+### 1. Get the project
 
-1. Install **Unity 2022.3.15f1** (Unity Hub > Installs > Install Editor > Archive).
+1. Install **Unity 2022.3.15f1** (Unity Hub > Installs > Install Editor > Archive). For builds onto a headset, add **Android Build Support** with OpenJDK and the Android SDK and NDK tools.
 2. `git clone https://github.com/JiahaoLiu5/social-leading-vr.git` (about 520 MB of files).
 3. In Unity Hub choose *Add project from disk*, select the folder, and open it. Stay online while Unity downloads the packages; the first import takes several minutes. If a Normcore window appears, close it.
-4. Open `Assets/For Demo/Scenes/AllInOne.unity` and press **Play**. Without a headset the Console may show OpenXR messages; the scene continues.
-5. Go through the panel with the mouse: an avatar, **Follower**, **Free play**, and on the last page **Solo with a simulated partner**.
-6. The simulated Leader moves, and your avatar's hands take on a share of its movement. Hold the right mouse button and look at the mirror. Press **L** to change the link, **1** to **7** to move your own hands, **Tab** for the menu, **H** for all keys. The scene `DesktopDemo` shows the coupling from outside, with every value on the screen.
 
-### In VR
+### 2. Add a Normcore key for rooms with other people
 
-1. Install **Android Build Support** for the editor and switch the build target to Android. OpenXR with Meta Quest Support is already on in this project.
-2. Run **Social Leading > All-in-One > Build Android**, then `adb install -r Builds/AllInOne-Android/SocialLeadingVR-AllInOne.apk`. Or press **Play** with the headset linked to the PC.
-3. Point at a panel with a controller and press the trigger. In a room, **Y** on the left controller opens the menu.
+People meet in online rooms through [Normcore](https://normcore.io). Alone, with a simulated partner, you need no key and no network, and you can skip this step.
 
-### Together with other people
-
-1. Create an app at [normcore.io](https://normcore.io), copy its key, and paste it into `Assets/Normal/Resources/NormcoreAppSettings.asset`. Keep the key out of git:
+1. Create an app at [normcore.io](https://normcore.io) and copy its key.
+2. Paste the key into `Assets/Normal/Resources/NormcoreAppSettings.asset`, and keep it out of git:
 
    ```sh
    git update-index --skip-worktree Assets/Normal/Resources/NormcoreAppSettings.asset
    ```
 
-2. Build again. **A build contains your key, so do not publish it.**
-3. Start the app on each device, choose the same room number, and press **Join room ... online**.
+Every build made afterwards contains the key. **Do not publish such a build.**
 
-Settings, permissions, Quest 3, and troubleshooting: [docs/VR_SETUP.md](docs/VR_SETUP.md).
+### 3. Play over Link
+
+One headset on a PC, without a build.
+
+1. Install the Meta Horizon Link app (formerly Meta Quest Link) on the PC, connect the headset with a Link cable or Air Link, and in the app's settings, under *OpenXR Runtime*, set Meta Horizon Link as active.
+2. Open `Assets/For Demo/Scenes/AllInOne.unity`.
+3. With Link running and the headset on, press **Play**. If the headset does not show the scene within 2 s, the scene runs with mouse and keyboard until you stop it; then press **Play** again.
+
+### 4. Or build it onto the headsets
+
+A standalone app, one on the headset of each person in a room.
+
+1. Turn on developer mode on each headset. Connect it to the PC with USB and allow USB debugging inside the headset.
+2. *File > Build Settings > Android > Switch Platform*. OpenXR with Meta Quest Support is already on in this project.
+3. Run **Social Leading > All-in-One > Build Android**, then install the app on each headset:
+
+   ```sh
+   adb install -r Builds/AllInOne-Android/SocialLeadingVR-AllInOne.apk
+   ```
+
+   Run it in the project folder, with one headset connected at a time. `adb` comes with Unity's Android module: *Edit > Preferences > External Tools* shows the Android SDK folder, and `adb` is in its `platform-tools` subfolder.
+4. In the headset, open the library, choose *Unknown sources*, and start **Social Leading VR All-in-One**.
+
+### 5. In the headset
+
+1. Point at the panel with a controller and press the trigger. Choose an avatar, a role, and free play or a full session.
+2. Alone: on the last page choose **Solo with a simulated partner**.
+3. Together: everybody chooses the same room number and presses **Join room ... online**. Allow the microphone when the app asks; it carries your voice.
+4. In the room, **Y** on the left controller opens the menu. In free play the menu also holds the movement link.
+
+All controls: [docs/ALL_IN_ONE.md](docs/ALL_IN_ONE.md#controls). Settings, permissions, Quest 3, and troubleshooting: [docs/VR_SETUP.md](docs/VR_SETUP.md).
+
+### Optional: on a desktop, without a headset
+
+For a first look, or to work on the project without a headset. It needs no Normcore key and no network.
+
+1. Open `Assets/For Demo/Scenes/AllInOne.unity` and press **Play** with no headset connected. The Console may show OpenXR messages; the scene continues.
+2. Go through the panel with the mouse: an avatar, **Follower**, **Free play**, and on the last page **Solo with a simulated partner**.
+3. The simulated Leader moves, and your avatar's hands take on a share of its movement. Hold the right mouse button and look at the mirror. Press **L** to change the link, **1** to **7** to move your own hands, **Tab** for the menu, **H** for all keys. The scene `DesktopDemo` shows the coupling from outside, with every value on the screen.
+
+**Social Leading > All-in-One > Build Windows** makes a Windows program of the same scene, for a headset over Link or for mouse and keyboard.
 
 ## How it works
 
 ### Movement link
+
+![Two schematic figures: the leader raises a hand, and the arms the follower shows move 30 percent of the way with it, while the follower's tracked arms stay down](docs/media/hand-blend.gif)
+
+*Hands in blend mode at the default share of 30 percent, drawn in two dimensions. Dashed: the follower's tracked arms. Solid: the arms everybody sees, the follower included.*
 
 ```mermaid
 flowchart LR
