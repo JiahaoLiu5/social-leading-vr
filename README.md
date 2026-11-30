@@ -201,7 +201,7 @@ Online rooms send movement, voice, and choices through the servers of Normal, th
 
 ## Credits
 
-System design and lead development: Jiahao Liu. Code contributions: Zewuzi Meng (session flow and task UI), Lydia Lin (avatar rigging), Stella Dong. Built in the Virtual Embodiment Lab, Cornell University, directed by Andrea Stevenson Won. More projects: [jiahaoliu5.github.io/projects](https://jiahaoliu5.github.io/projects/).
+System design and lead development: Jiahao Liu. Other code contributions: Zewuzi Meng (session flow and task UI), Lydia Lin (avatar rigging), Stella Dong (Normcore Setup). Built in the Virtual Embodiment Lab, Cornell University, directed by Andrea Stevenson Won. More projects: [jiahaoliu5.github.io/projects](https://jiahaoliu5.github.io/projects/).
 
 ## Licence and third-party assets
 
