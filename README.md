@@ -13,13 +13,12 @@ A Unity platform for social VR with real-time movement coupling: two people meet
 [All-in-One](docs/ALL_IN_ONE.md) | [Architecture](docs/ARCHITECTURE.md) | [Components](docs/COMPONENTS.md) | [VR setup](docs/VR_SETUP.md) | [Customize](docs/CUSTOMIZE.md) | [Third-party notices](THIRD_PARTY_NOTICES.md) | [Changelog](CHANGELOG.md)
 
 ## What it does
+- **A social VR platform.** This system builds and provides a basic Social VR platform where two separated users can join the same room in Virtual Reality. They can embody their own preferred characters in VR, where they are able to see and talk to each other, and interact as they would in the real world.
+- **Gesture Modulation.** A movement transformation system is designed and implemented to this Social VR platform. Gesture Modulation is one of the key features, where one user's (Leader) upper-limbs slightly lead and modulate the other user's (Follower) corresponding upper-limbs.
+- **Proxemics Modulation.** Another key feature of the movement transformation system is the Proxemics Modulation. One user's (Leader) position slightly change the other user's (Follower) position. For example, if the Leader takes a step forward, the Follower's avatar would also be pulled to go forward a little bit even if they do not move physically.
+- **Modulation in real time.** The Follower's avatar shows a mix of the Follower's own movement and the Leader's. Gestures and proxemics, can be blended or superimposed, with a share from 0 to 1 in real time. In free play, this modulation ratio can be changed while it runs.
+- **All-in-one VR app.** Everybody starts the same app, selects their role (Follower or Leader), and chooses avatar (Five humanoid avatars with inverse kinematics). Normcore helps with the network, and everybody's avatar is rendered the same way in both headsets.
 
-- **Couples movement live.** The Follower's avatar shows a mix of the Follower's own movement and the Leader's. Hands, and steps through the room, can be blended or superimposed, with a share from 0 to 1. In free play the people in the room can change it while it runs.
-- **Keeps it spatially correct.** Hands are compared relative to each head and turned around the vertical axis, so "forward" for the Leader becomes "forward" for the Follower. A low-pass filter smooths the Leader's hands.
-- **Shows it on full bodies.** Five humanoid avatars with inverse kinematics. The Follower looks out of the coupled head, so shared steps are felt in the view too.
-- **Puts people in one room.** Normcore carries raw poses, voice, and everybody's choices. Every client computes the coupling itself.
-- **Is complete inside VR.** Everybody starts the same app, whatever their role, and chooses avatar, role, and what the room runs on panels in the headset.
-- **Runs guided sessions.** A session with narration, boards, shared activities, in-VR answers, and a timer is one data asset. It steps by itself, or an operator steps it.
 
 ## All-in-One
 
