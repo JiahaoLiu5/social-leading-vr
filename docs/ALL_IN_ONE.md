@@ -90,7 +90,7 @@ In free play the link is part of the shared session model, so every change on th
 |---|---|---|
 | Link on | **on**, off | Off: every avatar shows its own movement only |
 | Who moves whom | **Leader to Follower**, Follower to Leader, Both ways, Nobody | Entries of `Topology Catalog`: one source role per role |
-| Hands | Off, **Blend**, Superimpose | See the formulas in the [README](../README.md#movement-link) |
+| Hands | Off, **Blend**, Superimpose | See the formulas in [ARCHITECTURE.md](ARCHITECTURE.md#coupling) |
 | Share of hands | 0 to 1 in steps of 0.1, **0.3** | |
 | Smoothing | 0 to 1 s in steps of 0.1, **0.2** | Time constant of the low-pass on the source's hands |
 | Position | **Off**, Superimpose, Blend | Moves the avatar, and with it the view, by a share of the source's steps |

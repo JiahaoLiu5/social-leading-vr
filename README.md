@@ -114,11 +114,19 @@ For a first look, or to work on the project without a headset. It needs no Normc
 
 ## How it works
 
-### Movement link
+Usually, a VR avatar copies its user's movement one to one. Movement modulation changes this for one of the two people, the Follower: their avatar shows mostly their own movement, plus a share of the other person's, the Leader's. The Leader's avatar stays entirely their own. The share runs from 0 (no modulation) to 1, and is 0.3 (30 percent) by default. Nothing pushes the Follower's real body; only what the avatar shows is changed. Everybody sees the same modulated avatar, the Follower included: in the mirror, when they look down at their own hands, and in their headset, where the view moves with the avatar's head.
 
-![Two schematic figures: the leader raises a hand, and the arms the follower shows move 30 percent of the way with it, while the follower's tracked arms stay down](docs/media/hand-blend.gif)
+Two kinds of movement can be modulated, separately or together. **Gesture modulation** works on the arms: when the Leader raises a hand, the Follower's avatar raises the same hand part of the way, even while the Follower keeps still. **Proxemics modulation** works on where people stand, and with it on the distance between them: when the Leader takes a step, the Follower's avatar is carried part of that step. Movement is measured from each person's own place and facing, so the Leader's forward is the Follower's forward. Because the two face each other, a Leader who steps closer draws the Follower's avatar closer too, and a Leader who steps back moves it back as well. Either kind can be **blended**, so that the avatar shows a weighted mix of both people's movement, or **superimposed**, so that a share of the Leader's movement is added on top of the Follower's own. Proxemics modulation moves the Follower's view without a step of their own, which can cause motion sickness, so begin with a low share. Free play starts with gestures only, and there a superimposed shift stops at 0.6 m.
 
-*Hands in blend mode at the default share of 30 percent, drawn in two dimensions. Dashed: the follower's tracked arms. Solid: the arms everybody sees, the follower included.*
+![Two schematic figures: the Leader raises a hand, and the arms the Follower shows move 30 percent of the way with it, while the Follower's tracked arms stay down](docs/media/hand-blend.gif)
+
+*Gesture modulation, blended at the default share of 30 percent, drawn in two dimensions. Dashed: the Follower's tracked arms. Solid: the arms everybody sees, the Follower included.*
+
+![Two schematic figures facing each other: the Leader steps toward the Follower and back, then away and back, and the Follower's avatar moves 30 percent of each step with them, while the Follower's tracked position stays where it is](docs/media/proxemics-superimpose.gif)
+
+*Proxemics modulation, superimposed at a share of 30 percent, drawn in two dimensions. The two people face each other. Dashed: where the Follower really stands. Solid: the avatar everybody sees, the Follower included.*
+
+The maths of each mode, the update order, and the networking: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#coupling).
 
 ## Scenes
 
