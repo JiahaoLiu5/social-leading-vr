@@ -120,52 +120,6 @@ For a first look, or to work on the project without a headset. It needs no Normc
 
 *Hands in blend mode at the default share of 30 percent, drawn in two dimensions. Dashed: the follower's tracked arms. Solid: the arms everybody sees, the follower included.*
 
-```mermaid
-flowchart LR
-  LX[Leader XR rig] --> LR
-  FX[Follower XR rig] --> FR
-  subgraph EV["On every client, from poses synced by Normcore"]
-    LR[Leader avatar<br/>raw head and hands] --> GP[GetPartnerTransform<br/>copies into follower root space]
-    FR[Follower avatar<br/>raw head and hands]
-    GP --> SL[SlowFollowSystem<br/>low-pass on partner hands]
-    GP --> HD[Head modulator]
-    SL --> HA[Hand modulators]
-    FR --> HD
-    FR --> HA
-    HD --> HA
-    HD --> IK[Full-body IK]
-    HA --> IK
-  end
-  HD --> CAM[First-person view<br/>on the follower's client]
-```
-
-All vectors are local to each user's own avatar root. `F` is the follower, `L` the leader, `*` marks the displayed pose, and `r` is the share. `axisRatio` scales `r` per axis in hands blend.
-
-```text
-own      = hand_F - head_F
-partner  = Yaw(heading_L -> heading_F) * (LowPass(hand_L) - head_L)
-
-hands, blend         hand* = head* + Lerp(own, partner, r)
-hands, superimpose   hand* = head* + own + sum over frames of r * Yaw * change of (hand_L - head_L)
-
-position, superimpose   head*.xz = head_F.xz + r * (head_L(t) - head_L(t0)).xz
-position, blend         head*.xz = Lerp(head_F.xz, head_L.xz, r)
-
-LowPass: x += (target - x) * (1 - exp(-dt / tau))
-```
-
-`t0` is the moment the link starts. Head height and all rotations stay the user's own; hand height is coupled like the other two axes. A source is always read in its raw pose, so two avatars that move each other ("both ways") do not feed back.
-
-In the All-in-One scene nothing switches at once: a new share is reached in 0.7 s, and a new source or mode first goes through share 0. Update order and details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-### Avatar sync
-
-Your avatar is not a local setting. Avatar, role, and ready state (in the lobby or in the room) are properties of your networked player. When you pick an avatar, your client writes the avatar's id, a number, there. Every client, yours included, then dresses your body from that id and the same catalog, so what you see in the mirror is what everybody else sees. The properties stay in the room, so a person who joins later dresses everybody in the same way. When two people ask for the same role at the same moment, every client applies the same rule to the same data and reaches the same answer. Details: [docs/ALL_IN_ONE.md](docs/ALL_IN_ONE.md#avatars-and-roles-for-everybody).
-
-### Session as data
-
-What runs, which step, and the room time at which the step began are shared properties too. Narration, captions, boards, panels, and timers follow from step and start time. A late joiner hears the narration from the right second, and when the client that advances the steps disappears, another one takes over.
-
 ## Scenes
 
 ### For Demo
@@ -244,16 +198,6 @@ docs/                 all-in-one, architecture, components, VR setup, recipes
 ## Privacy
 
 Online rooms send movement, voice, and choices through the servers of Normal, the company behind Normcore. Read its terms and tell everyone who joins. In the All-in-One scene the microphone is opened when you connect to an online room and stays muted until you enter; an operator stays muted until they switch on **Talk to the room**. Solo opens no microphone and uses no network. Everybody who has your app key can join your rooms. Answers given in a session stay in one file on the device and can be deleted in the app. In the single-role scenes the monitor writes head and hand movement, and the headsets write answers, to local CSV files; treat them as personal data.
-
-## Known limits
-
-- **Testing.** All checks of this release were made on one Windows PC. In the Unity Editor the automated tests of the All-in-One scene pass, with mouse and keyboard and with a simulated headset. Online rooms were tested with two or three processes on that PC and the real Normcore service, not between different machines. **Nothing of the All-in-One scene was run on a headset**: the APK was built but not installed, so frame rate, comfort, readability, and controllers are unverified there. **Voice between people was not heard**, because the microphones stayed closed in all tests. The single-role headset scenes were not run again.
-- Coupled poses are computed on each client from the synced raw poses, so two clients can show slightly different results.
-- Position coupling moves the Follower's viewpoint without the Follower moving. Start with a low share, and stop if a user feels unwell. Free play limits the offset to 0.6 m; the full session and the single-role scenes do not limit it.
-- Two people have a role; others can watch. Somebody who watches must leave and join again to take a role that becomes free.
-- Every user starts with the eyes at 1.6 m. There is no hand tracking, gaze, or facial animation.
-- The single-role scenes all join one room name, switch the link off without a fade, and play no narration on a client that joins after the first step.
-- OpenXR 1.9.1 does not list Quest 3 as a target device. See [docs/VR_SETUP.md](docs/VR_SETUP.md#quest-3).
 
 ## Credits
 
